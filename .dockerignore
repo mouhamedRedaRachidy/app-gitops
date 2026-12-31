@@ -1,0 +1,23 @@
+# Dépendances (réinstallées via npm ci dans l'image)
+node_modules
+
+# Git et métadonnées
+.git
+.gitignore
+.dockerignore
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Secrets et fichiers d'environnement locaux
+.env
+.env.*
+!.env.example
+
+# Divers
+README.md
+coverage
+dist
+build
