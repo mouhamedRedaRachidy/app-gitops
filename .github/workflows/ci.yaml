@@ -53,7 +53,7 @@ jobs:
           - name: Checkout infrastructure
             uses: actions/checkout@v4
             with:
-              repository: YOUR_USERNAME/myapp-infra
+              repository: https://github.com/mouhamedRedaRachidy/infra-gitops.git
               token: ${{ secrets.INFRA_TOKEN }}
               ref: main
               path: infra
