@@ -53,7 +53,7 @@ jobs:
           - name: Checkout infrastructure
             uses: actions/checkout@v4
             with:
-              repository: https://github.com/mouhamedRedaRachidy/infra-gitops.git
+              repository: mouhamedRedaRachidy/infra-gitops
               token: ${{ secrets.INFRA_TOKEN }}
               ref: main
               path: infra
@@ -63,8 +63,13 @@ jobs:
             working-directory: infra/overlays/staging
             run: |
               VERSION="${{ needs.build.outputs.image_version }}"
-              sed -i "s|image: .*|image: rachidy212/gitops-projet:${VERSION}|" deployment-patch.yaml
-              cat deployment-patch.yaml
+
+                run: |
+    VERSION="${{ needs.build.outputs.image_version }}"
+
+    sed -i "s|image: .*|image: rachidy212/gitops-projet:${VERSION}|" deployment-patch.yaml
+
+    cat deployment-patch.yaml
 
           # Commit and push changes
           - name: Push infrastructure changes
