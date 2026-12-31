@@ -60,7 +60,7 @@ jobs:
 
           # Update image version
           - name: Update staging image
-            working-directory: infra/overlays/staging
+            working-directory: infra/overlays/stage
             run: |
               VERSION="${{ needs.build.outputs.image_version }}"
               sed -i "s|image: .*|image: rachidy212/gitops-projet:${VERSION}|" deployment-patch.yaml
